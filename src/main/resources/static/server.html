@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Chat</title>
+    <link rel="stylesheet" href="/assets/chat.css">
+</head>
+<body data-role="server">
+<div class="wa-frame">
+    <aside class="wa-sidebar">
+        <div class="wa-sidebar-header">
+            <div class="wa-self">
+                <div class="wa-avatar wa-avatar-self">S</div>
+                <div>
+                    <div class="wa-self-title">Server Chat</div>
+                    <div class="wa-self-sub">Rooms &amp; Channels</div>
+                </div>
+            </div>
+            <div class="wa-icon-actions">
+                <a class="icon-btn" href="/client" target="_blank" rel="noopener" title="Open Client Window">💬</a>
+                <button id="settingsBtn" class="icon-btn" type="button" title="Custom Host & Port">⚙️</button>
+            </div>
+        </div>
+
+        <div class="wa-room-creator">
+            <input id="newRoomInput" type="text" placeholder="Create or join room (e.g. vip)">
+            <button id="addRoomBtn" type="button">+ Join</button>
+        </div>
+
+        <div id="roomList" class="wa-room-list"></div>
+
+        <div class="wa-endpoint-bar">
+            <span>Host: <code id="endpointLabel">localhost:8080</code></span>
+            <span>Server Mode</span>
+        </div>
+    </aside>
+
+    <main class="wa-main">
+        <header class="wa-chat-header">
+            <div class="wa-peer">
+                <div id="peerAvatar" class="wa-avatar wa-avatar-room">C</div>
+                <div>
+                    <div id="peerTitle" class="wa-peer-title">Client • #general</div>
+                    <div id="peerStatus" class="wa-peer-status offline">
+                        <span class="status-dot"></span><span>connecting...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="wa-header-controls">
+                <span id="latencyChip" class="latency-chip">-- ms</span>
+                <button id="toggleLinkBtn" class="wa-btn wa-btn-green" type="button">Start Server</button>
+                <button id="exportBtn" class="wa-btn" type="button">Export</button>
+                <button id="byeBtn" class="wa-btn wa-btn-danger" type="button" disabled>End ('bye')</button>
+                <button id="clearBtn" class="wa-btn" type="button">Clear</button>
+            </div>
+        </header>
+
+        <div id="messages" class="wa-messages">
+            <div id="emptyHint" class="wa-empty">
+                Server is ready. Open the <strong>Client Window</strong> (<code>/client</code>) in the same room to begin chatting.
+            </div>
+        </div>
+
+        <div id="emojiTray" class="emoji-tray">
+            <button type="button">😀</button>
+            <button type="button">👍</button>
+            <button type="button">❤️</button>
+            <button type="button">🎉</button>
+            <button type="button">🔥</button>
+            <button type="button">👋</button>
+            <button type="button">✅</button>
+        </div>
+
+        <form id="chatForm" class="wa-composer">
+            <button id="emojiToggleBtn" class="icon-btn" type="button" title="Emoji">😊</button>
+            <input id="messageInput" type="text" placeholder="Waiting for client..." autocomplete="off" disabled>
+            <button id="sendBtn" class="wa-send-btn" type="submit" disabled title="Send">➤</button>
+        </form>
+    </main>
+</div>
+
+<div id="settingsModal" class="modal-backdrop">
+    <div class="modal-card">
+        <h2>Custom Host &amp; Port</h2>
+        <div class="field-group">
+            <label for="protoSelect">Protocol</label>
+            <select id="protoSelect">
+                <option value="ws">ws:// (Local / HTTP)</option>
+                <option value="wss">wss:// (HTTPS / Cloud)</option>
+            </select>
+        </div>
+        <div class="field-group">
+            <label for="hostInput">Host</label>
+            <input id="hostInput" type="text" placeholder="localhost">
+        </div>
+        <div class="field-group">
+            <label for="portInput">Port (leave blank for default 80/443)</label>
+            <input id="portInput" type="text" placeholder="8080">
+        </div>
+        <div class="modal-actions">
+            <button id="resetEndpointBtn" class="wa-btn" type="button">Use Current</button>
+            <button id="closeModalBtn" class="wa-btn" type="button">Cancel</button>
+            <button id="saveEndpointBtn" class="wa-btn wa-btn-green" type="button">Apply &amp; Connect</button>
+        </div>
+    </div>
+</div>
+
+<script src="/assets/chat.js"></script>
+</body>
+</html>

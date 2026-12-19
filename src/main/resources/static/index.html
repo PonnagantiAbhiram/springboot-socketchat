@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual Chat — Control Hub</title>
+    <link rel="stylesheet" href="/assets/chat.css">
+</head>
+<body style="overflow: auto;">
+<div class="hub-shell">
+    <header class="hub-header">
+        <div class="wa-self">
+            <div class="wa-avatar" style="background: linear-gradient(135deg, #00a884, #0284c7);">💬</div>
+            <div>
+                <h1 style="font-size: 1.2rem;">Dual-Window Messenger</h1>
+                <div class="wa-self-sub">Real-time Client &amp; Server Chat with Multi-Room Support</div>
+            </div>
+        </div>
+        <span id="hubPill" class="wa-room-pill pill-offline">Checking...</span>
+    </header>
+
+    <div class="hub-grid">
+        <section class="hub-card">
+            <h2>Client Chat Window</h2>
+            <p>WhatsApp-style client messenger with room switcher, custom host/port settings, live online status, and chat export.</p>
+            <a class="wa-btn wa-btn-green" style="text-align: center; padding: 10px 14px;" href="/client" target="_blank" rel="noopener">
+                Open Client Chat (/client)
+            </a>
+        </section>
+
+        <section class="hub-card">
+            <h2>Server Conversation Window</h2>
+            <p>Dedicated server messenger window to accept client connections across rooms, monitor link state, and reply live.</p>
+            <a class="wa-btn wa-btn-green" style="text-align: center; padding: 10px 14px;" href="/server" target="_blank" rel="noopener">
+                Open Server Chat (/server)
+            </a>
+        </section>
+    </div>
+</div>
+
+<script>
+    async function refreshHub() {
+        try {
+            const res = await fetch("/api/status?room=general");
+            const data = await res.json();
+            const pill = document.getElementById("hubPill");
+            if (data.linkState === "CONNECTED") {
+                pill.className = "wa-room-pill pill-connected";
+                pill.textContent = "#general: Online";
+            } else if (data.linkState === "LISTENING" || data.linkState === "WAITING_FOR_SERVER") {
+                pill.className = "wa-room-pill pill-waiting";
+                pill.textContent = "#general: Waiting";
+            } else {
+                pill.className = "wa-room-pill pill-offline";
+                pill.textContent = "#general: Offline";
+            }
+        } catch {
+        }
+    }
+    refreshHub();
+    setInterval(refreshHub, 3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: springboot-socket-chat
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: 8080
